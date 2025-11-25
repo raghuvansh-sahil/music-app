@@ -15,11 +15,18 @@ A full-stack music streaming mobile application which supports **user authentica
         ```bash
         cd server
         ```
-    2. Install dependencies:
+    2. Create a `.env` file inside this directory and add:
+        ```
+        CLOUD_NAME=<your_cloud_name>
+        API_KEY=<your_api_key>
+        API_SECRET=<your_api_secret>
+        ```
+        Replace `<your_cloud_name>`, `<your_api_key>` and `<your_api_secret>` with real values.
+    3. Install dependencies:
         ```bash
         pip install -r requirements.txt
         ```
-    3. Start the backend:
+    4. Start the backend:
         ```bash
         uvicorn main:app --reload
         ```

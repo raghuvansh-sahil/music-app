@@ -1,6 +1,8 @@
 import cloudinary
 import cloudinary.uploader
+import os
 import uuid
+from dotenv import load_dotenv
 from fastapi import Depends, File, Form, APIRouter, UploadFile
 from database import get_database
 from middleware.auth_middleware import auth_middleware
@@ -11,10 +13,15 @@ from sqlalchemy.orm import Session, joinedload
 
 router = APIRouter()
 
+load_dotenv()
+cloud_name = os.environ.get('CLOUD_NAME')
+api_key = os.environ.get('API_KEY')
+api_secret = os.environ.get('API_SECRET')
+
 cloudinary.config(  
-    cloud_name = 'dnmod0fuz', 
-    api_key = '155883836163131', 
-    api_secret = 'qjHzNFN8u_n7c_O9zHrt-2nTzjU', 
+    cloud_name = cloud_name, 
+    api_key = api_key, 
+    api_secret = api_secret, 
     secure = True
 )
 
